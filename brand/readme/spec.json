@@ -1,0 +1,129 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "sanitize",
+    "eyebrow": "NETSTAR LABS  ·  URL TO HOST",
+    "headline": [
+      "Rectify untrusted URLs,",
+      "pin every apex & TLD."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Convert raw URLs to clean hosts, canonical IPs, or Unicode-15 punycode A-labels in one ToHost call with IANA + PSL offsets.",
+    "chips": [
+      { "label": "Go 1.24+", "accent": "cyan" },
+      { "label": "1 Dep (idna)", "accent": "teal" },
+      { "label": "IANA + PSL", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "IN-PLACE RECTIFIER",
+      "left": { "title": "RAW URL", "sub": "untrusted" },
+      "center": { "title": "TOHOST", "sub1": "prep + IDNA", "sub2": "PSL / IP" },
+      "right": { "title": "RESULT", "sub": "eTLD+1" },
+      "status": "Unicode-15 · routable IP filter",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Documentation", "url": "#documentation", "accent": "cyan" },
+    { "label": "Synopsis", "url": "#synopsis", "accent": "blue" },
+    { "label": "Layout", "url": "#layout", "accent": "teal" },
+    { "label": "Architecture", "url": "docs/architecture.md", "accent": "violet" },
+    { "label": "User Guide", "url": "docs/user-guide.md", "accent": "amber" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "SINGLE FILE  ·  3 MODES",
+      "title": "Rectify, IANA, or Full PSL",
+      "accent": "cyan",
+      "url": "docs/user-guide.md",
+      "lines": "Run rectify-only, IANA TLD validation, or full Public Suffix eTLD+1 extraction with atomic 72h list caching.",
+      "footer": "NEWTLDSANITIZER()  ·  DOCS/USER-GUIDE.MD"
+    },
+    {
+      "eyebrow": "HARDENED  ·  UNICODE 15 PIN",
+      "title": "IDNA & Authority Defenses",
+      "accent": "teal",
+      "url": "docs/architecture.md",
+      "lines": "Non-transitional UTS-46 punycode, inet_aton IPv4, IPv6 canonicalization, and F1-F11 security regressions.",
+      "footer": "NETSTAR-LABS/IDNA  ·  DOCS/ARCHITECTURE.MD"
+    }
+  ],
+  "blocks": {
+    "sanitize-pipeline": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "TOHOST(&URL) RECTIFICATION PIPELINE",
+      "meta": "IN-PLACE REWRITE · ONE DEPENDENCY",
+      "caption": "FIG 1 — RAW URL THROUGH AUTHORITY PREP, IP CLASSIFICATION OR UNICODE-15 IDNA, AND PSL APEX EXTRACTION",
+      "nodes": [
+        {
+          "title": "RAW URL",
+          "sub1": "ToHost(&url)",
+          "sub2": "in-place ptr",
+          "accent": "cyan",
+          "arrow_label": "PREP"
+        },
+        {
+          "title": "PREP",
+          "sub1": "strip scheme/port",
+          "sub2": "decode & reject",
+          "accent": "blue",
+          "highlight": true,
+          "arrow_label": "ROUTE"
+        },
+        {
+          "title": "IP / IDNA",
+          "sub1": "routable IP check",
+          "sub2": "idna.ToASCII",
+          "accent": "violet",
+          "arrow_label": "PSL"
+        },
+        {
+          "title": "RESULT",
+          "sub1": "Apex + TLD offset",
+          "sub2": "Okay · Display · WWW",
+          "accent": "teal"
+        }
+      ],
+      "status": "rejects non-web schemes, C0/forbidden bytes, private/CGNAT/loopback/reserved IPs",
+      "status_accent": "teal"
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "01",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/",
+      "accent": "cyan"
+    },
+    "sec-synopsis": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "synopsis",
+      "index": "02",
+      "eyebrow": "THREE SANITIZER MODES",
+      "title": "Synopsis",
+      "meta": "RECTIFY · IANA · PUBLIC SUFFIX",
+      "accent": "blue"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "03",
+      "eyebrow": "SINGLE-FILE LIBRARY",
+      "title": "Layout",
+      "meta": "SANITIZE.GO + CMD/ + EXAMPLE/",
+      "accent": "teal"
+    }
+  }
+}

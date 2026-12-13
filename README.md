@@ -1,4 +1,23 @@
-# sanitize
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="sanitize -- Rectify untrusted URLs, pin every apex &amp; TLD."/></picture>
+</p>
+
+<p align="center">
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#synopsis"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-synopsis.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-synopsis-light.svg"/><img src="./brand/readme/nav-synopsis.svg" alt="Synopsis"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-layout-light.svg"/><img src="./brand/readme/nav-layout.svg" alt="Layout"/></picture></a>&nbsp;
+  <a href="docs/architecture.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-architecture.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-architecture-light.svg"/><img src="./brand/readme/nav-architecture.svg" alt="Architecture"/></picture></a>&nbsp;
+  <a href="docs/user-guide.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-user-guide.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-user-guide-light.svg"/><img src="./brand/readme/nav-user-guide.svg" alt="User Guide"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="docs/user-guide.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-rectify-iana-or-full-psl.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-rectify-iana-or-full-psl-light.svg"/><img src="./brand/readme/card-rectify-iana-or-full-psl.svg" width="48.8%" alt="Rectify, IANA, or Full PSL"/></picture></a>&nbsp;
+  <a href="docs/architecture.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-idna-authority-defenses.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-idna-authority-defenses-light.svg"/><img src="./brand/readme/card-idna-authority-defenses.svg" width="48.8%" alt="IDNA &amp; Authority Defenses"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 Rectify a raw, untrusted URL to a clean, validated **host** — and locate the
 registrable domain (eTLD+1) — in one allocation-light call, with **one
@@ -8,30 +27,18 @@ handles canonical hosts, IPv4/IPv6, and IDNA-to-punycode conversion; load an
 IANA and/or Public Suffix list and it also validates the TLD and reports the
 apex/TLD offsets.
 
-```
-raw url ──▶ ToHost(&url)  (rewrites *url in place)
-              │
-              ├─ prep: strip scheme·//·path/?/#·user:pass@·:port ; unwrap [ipv6]
-              │        (+ backslash-as-slash, C0/whitespace strip, inet_aton IPv4, percent-decode
-              │           + reject forbidden bytes, collapse empty labels,
-              │           reject non-web/opaque schemes, canonicalize IPv6)
-              │
-              ├─ netip.ParseAddr ──▶ IP literal ──▶ classify routable? ──▶ Result{IP, Okay, Port}
-              │                                     (reject private/loopback/unspecified
-              │                                      + link-local/multicast/CGNAT/reserved)
-              │
-              └─ host ──▶ lowercase · trim "." ──▶ idna.ToASCII (punycode A-label)
-                            │                       (Display = U-label if converted;
-                            │                        output re-checked for delimiters; dots collapsed; mapped IPv4 re-probed)
-                            │
-                            ├─ tld list loaded ──▶ PSL algorithm (exception ▸ longest wildcard/normal)
-                            │                       ──▶ locate eTLD + apex; keep "www." when it is the apex label
-                            │                       ──▶ Result{Okay, Apex, TLD, Display, WWW}
-                            │
-                            └─ rectify-only ──▶ strip leading "www." ; Okay = contains "." && len < 254
-```
+<!-- markframe:block:sanitize-pipeline:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-sanitize-pipeline.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-sanitize-pipeline-light.svg"/><img src="./brand/readme/diagram-sanitize-pipeline.svg" width="100%" alt="TOHOST(&amp;URL) RECTIFICATION PIPELINE -- RAW URL → PREP → IP / IDNA → RESULT"/></picture>
+</p>
+<!-- markframe:block:sanitize-pipeline:end -->
 
-## Documentation
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="01 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 **Start here**
 - [Introduction](docs/introduction.md) — what `sanitize` is, the distinctive Unicode-pinned canonicalization, and the scope you control.
@@ -46,7 +53,12 @@ raw url ──▶ ToHost(&url)  (rewrites *url in place)
 **Examples**
 - [Examples README](example/README.md) — runnable library, HTTP, Unix-socket, and MCP front-ends, plus the `cmd/` stdin/stdout filter.
 
-## Synopsis
+<!-- markframe:block:sec-synopsis:start -->
+<a id="synopsis"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-synopsis.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-synopsis-light.svg"/><img src="./brand/readme/section-sec-synopsis.svg" width="100%" alt="02 -- Synopsis"/></picture>
+</p>
+<!-- markframe:block:sec-synopsis:end -->
 
 ```go
 s := sanitize.NewTLDSanitizer() // iana.org + publicsuffix.org lists
@@ -65,7 +77,12 @@ A single `Sanitizer` covers three modes, selected at construction —
 `NewSanitizer().Configure(&Options{…})` to load your own local/remote suffix
 lists. See the [User Guide](docs/user-guide.md) for details.
 
-## Layout
+<!-- markframe:block:sec-layout:start -->
+<a id="layout"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-layout-light.svg"/><img src="./brand/readme/section-sec-layout.svg" width="100%" alt="03 -- Layout"/></picture>
+</p>
+<!-- markframe:block:sec-layout:end -->
 
 Root Go files (the library is a single file; front-ends live under `cmd/` and
 `example/`):
@@ -87,3 +104,11 @@ in-tree here — see its own repo). Runtime TLD lists cache under `./.sanitize`
 ## License
 
 Licensed under the Apache License, Version 2.0 — see [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>
