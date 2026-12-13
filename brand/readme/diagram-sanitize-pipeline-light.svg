@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="234" viewBox="0 0 860 234" fill="none">
+  <rect x="0.5" y="0.5" width="859" height="233" rx="10" fill="#f4f3f0" stroke="#d1cdc2" stroke-opacity="0.55"/>
+  <g transform="translate(20, 16)">
+    <line x1="0" y1="0.75" x2="820" y2="0.75" stroke="#111c35" stroke-opacity="0.72" stroke-width="1.5"/>
+    <rect x="0" y="0" width="32" height="2" fill="#8a5e08"/>
+    <text x="0" y="24" fill="#111c35" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600">TOHOST(&amp;URL) RECTIFICATION PIPELINE</text>
+    <text x="820" y="24" text-anchor="end" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.0">IN-PLACE REWRITE · ONE DEPENDENCY</text>
+    <line x1="0" y1="35.5" x2="820" y2="35.5" stroke="#d1cdc2" stroke-width="1"/>
+    <rect x="0.5" y="54.5" width="156.0" height="73" rx="6" fill="#ebe9e3" fill-opacity="0.45" stroke="#d1cdc2" stroke-width="1"/>
+    <rect x="12.0" y="54" width="24" height="2" fill="#8a5e08"/>
+    <text x="12.0" y="72" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">01</text>
+    <text x="78.5" y="90" text-anchor="middle" fill="#111c35" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">RAW URL</text>
+    <text x="78.5" y="107" text-anchor="middle" fill="#3f4d66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">ToHost(&amp;url)</text>
+    <text x="78.5" y="120" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">in-place ptr</text>
+    <line x1="161.0" y1="91.0" x2="211.0" y2="91.0" stroke="#b5afa0" stroke-width="1.25"/>
+    <polygon points="211.0,87.5 217.0,91.0 211.0,94.5" fill="#8a5e08"/>
+    <text x="188.0" y="83.0" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4">PREP</text>
+    <rect x="221.5" y="54.5" width="156.0" height="73" rx="6" fill="#212355" fill-opacity="0.07" stroke="#212355" stroke-width="1.5"/>
+    <rect x="233.0" y="54" width="24" height="2" fill="#212355"/>
+    <text x="233.0" y="72" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">02</text>
+    <text x="299.5" y="90" text-anchor="middle" fill="#111c35" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">PREP</text>
+    <text x="299.5" y="107" text-anchor="middle" fill="#3f4d66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">strip scheme/port</text>
+    <text x="299.5" y="120" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">decode &amp; reject</text>
+    <line x1="382.0" y1="91.0" x2="432.0" y2="91.0" stroke="#b5afa0" stroke-width="1.25"/>
+    <polygon points="432.0,87.5 438.0,91.0 432.0,94.5" fill="#212355"/>
+    <text x="409.0" y="83.0" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4">ROUTE</text>
+    <rect x="442.5" y="54.5" width="156.0" height="73" rx="6" fill="#ebe9e3" fill-opacity="0.45" stroke="#d1cdc2" stroke-width="1"/>
+    <rect x="454.0" y="54" width="24" height="2" fill="#563bd4"/>
+    <text x="454.0" y="72" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">03</text>
+    <text x="520.5" y="90" text-anchor="middle" fill="#111c35" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">IP / IDNA</text>
+    <text x="520.5" y="107" text-anchor="middle" fill="#3f4d66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">routable IP check</text>
+    <text x="520.5" y="120" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">idna.ToASCII</text>
+    <line x1="603.0" y1="91.0" x2="653.0" y2="91.0" stroke="#b5afa0" stroke-width="1.25"/>
+    <polygon points="653.0,87.5 659.0,91.0 653.0,94.5" fill="#563bd4"/>
+    <text x="630.0" y="83.0" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4">PSL</text>
+    <rect x="663.5" y="54.5" width="156.0" height="73" rx="6" fill="#ebe9e3" fill-opacity="0.45" stroke="#d1cdc2" stroke-width="1"/>
+    <rect x="675.0" y="54" width="24" height="2" fill="#0c6e54"/>
+    <text x="675.0" y="72" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">04</text>
+    <text x="741.5" y="90" text-anchor="middle" fill="#111c35" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">RESULT</text>
+    <text x="741.5" y="107" text-anchor="middle" fill="#3f4d66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Apex + TLD offset</text>
+    <text x="741.5" y="120" text-anchor="middle" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">Okay · Display · WWW</text>
+    <circle cx="5" cy="148" r="3" fill="#0c6e54"/>
+    <text x="16" y="152" fill="#3f4d66" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11">rejects non-web schemes, C0/forbidden bytes, private/CGNAT/loopback/reserved IPs</text>
+    <line x1="0" y1="170.75" x2="820" y2="170.75" stroke="#111c35" stroke-opacity="0.72" stroke-width="1.5"/>
+    <text x="0" y="192" fill="#526078" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.4">FIG 1 — RAW URL THROUGH AUTHORITY PREP, IP CLASSIFICATION OR UNICODE-15 IDNA, AND PSL APEX EXTRACTION</text>
+  </g>
+</svg>
